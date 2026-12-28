@@ -134,11 +134,28 @@ footer{text-align:center;padding:25px;background:#123b75;color:white}
 <footer>© 2026 Ikrom Academy | Bilim sari bir qadam</footer>
 
 <script>
-const questions=[
- {q:"G‘arbiy Rim imperiyasi qaysi yilda qulagan?",a:["395-yil","476-yil","622-yil","1453-yil"],c:1},
- {q:"O‘zbekiston mustaqilligi qaysi yilda e’lon qilingan?",a:["1990-yil","1991-yil","1992-yil","1993-yil"],c:1},
- {q:"Amerikaga 1492-yilda kim yetib borgan?",a:["Vasko da Gama","Magellan","Kolumb","Marko Polo"],c:2},
- {q:"Qadimgi Misr yozuv materiali nima deb atalgan?",a:["Papirus","Pergament","Qog‘oz","Loy"],c:0}
+const questions=[ {q:"1402-yilda Amir Temur Boyazid I ni qaysi jangda mag‘lub etgan?",a:["Anqara","Kosovo","Varna","Maritsa"],c:0},
+ {q:"Vestfaliya tinchligi qaysi yilda imzolangan?",a:["1618-yil","1648-yil","1683-yil","1701-yil"],c:1},
+ {q:"Mo‘g‘ullar imperiyasiga kim asos solgan?",a:["Amir Temur","Chingizxon","Botuxon","O‘qtoy"],c:1},
+ {q:"Fransuz inqilobi qaysi yilda boshlangan?",a:["1776-yil","1789-yil","1799-yil","1815-yil"],c:1},
+ {q:"Buxoro amirligi qaysi yilda tugatilgan?",a:["1917-yil","1920-yil","1924-yil","1930-yil"],c:1},
+ {q:"Ulug‘bek rasadxonasi qaysi shaharda joylashgan?",a:["Buxoro","Xiva","Samarqand","Toshkent"],c:2},
+ {q:"Birinchi jahon urushi qaysi yilda yakunlangan?",a:["1916-yil","1917-yil","1918-yil","1919-yil"],c:2},
+ {q:"Tordesillas shartnomasi qaysi davlatlar o‘rtasida tuzilgan?",a:["Angliya va Fransiya","Ispaniya va Portugaliya","Rossiya va Xitoy","Germaniya va Italiya"],c:1},
+ {q:"O‘zbekiston BMTga qachon a’zo bo‘lgan?",a:["1991-yil","1992-yil 2-mart","1992-yil 8-dekabr","1993-yil"],c:1},
+ {q:"Qadimgi Yunonistonda demokratiya rivojlangan shahar qaysi?",a:["Sparta","Afina","Korinf","Milet"],c:1},
+ {q:"Usmonli davlati Konstantinopolni qachon egallagan?",a:["1204-yil","1389-yil","1453-yil","1492-yil"],c:2},
+ {q:"AQSH mustaqillik deklaratsiyasi qachon qabul qilingan?",a:["1776-yil","1783-yil","1789-yil","1804-yil"],c:0},
+ {q:"Hindistonga dengiz yo‘lini kim topgan?",a:["Kolumb","Vasko da Gama","Magellan","Vespuchchi"],c:1},
+ {q:"Mahmudxo‘ja Behbudiy qaysi yilda tug‘ilgan?",a:["1875-yil","1885-yil","1898-yil","1901-yil"],c:0},
+ {q:"Ikkinchi jahon urushi qaysi yilda boshlangan?",a:["1937-yil","1939-yil","1941-yil","1945-yil"],c:1},
+ {q:"Suy sulolasi Xitoyda qaysi inshoot bilan mashhur?",a:["Buyuk kanal","Kolizey","Buyuk piramida","Buyuk devor"],c:0},
+ {q:"Amir Temur davlatining poytaxti qaysi shahar edi?",a:["Buxoro","Samarqand","Shahrisabz","Toshkent"],c:1},
+ {q:"Qadimgi Misrda yozuv materiali nima edi?",a:["Papirus","Ipak","Bronza","Shisha"],c:0},
+ {q:"G‘arbiy Rim imperiyasining so‘nggi imperatori kim edi?",a:["Yuliy Sezar","Romul Avgustul","Konstantin","Neron"],c:1},
+ {q:"Jadidchilik harakatining asosiy maqsadi nima edi?",a:["Bosqinchilik","Ma’rifat va ta’limni rivojlantirish","Savdoni taqiqlash","Urush boshlash"],c:1}
+];
+ 
 ];
 let current=0,score=0,answered=false;
 function render(){
