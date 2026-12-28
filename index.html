@@ -186,10 +186,17 @@ function check(i){
 function nextQuestion(){
  current++;
  if(current>=questions.length){
-  alert("Test tugadi! Natijangiz: "+score+"/"+questions.length);
-  current=0;score=0;
+  let percent=Math.round(score/questions.length*100);
+  alert(
+   "Test tugadi!\n"+
+   "To‘g‘ri javoblar: "+score+"/"+questions.length+"\n"+
+   "Natija: "+percent+"%"
+  );
+  current=0;
+  score=0;
  }
  render();
+}
 }
 render();
 </script>
