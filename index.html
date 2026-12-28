@@ -1,0 +1,139 @@
+﻿
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikrom Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f7ff;color:#172b4d}
+header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #dce7f5}
+.logo{font-size:23px;font-weight:bold;color:#1769e0}
+nav a{margin-left:18px;text-decoration:none;color:#24446e;font-weight:bold}
+.hero{margin:30px auto;max-width:1100px;padding:65px 35px;border-radius:22px;background:linear-gradient(120deg,#103b7a,#2385ee);color:white}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6}
+button{background:#1769e0;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer;font-weight:bold}
+.hero button{background:white;color:#1769e0}
+main{max-width:1100px;margin:auto;padding:10px 20px 50px}
+h2{color:#123b75}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:16px;box-shadow:0 5px 18px #dce7f5}
+.card h3{color:#1769e0}
+.card p{line-height:1.5;color:#52647e}
+section{margin-bottom:38px}
+.answer{display:block;width:100%;margin:9px 0;text-align:left;background:#edf4ff;color:#173b70}
+#result{font-weight:bold;margin-top:15px}
+.term{padding:12px 0;border-bottom:1px solid #e3ebf6}
+footer{text-align:center;padding:25px;background:#123b75;color:white}
+@media(max-width:600px){header{display:block}nav{margin-top:15px}nav a{margin:0 10px 0 0;font-size:13px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">📘 Ikrom Academy</div>
+ <nav>
+  <a href="#fanlar">Fanlar</a>
+  <a href="#test">Test</a>
+  <a href="#sanalar">Sanalar</a>
+  <a href="#atamalar">Atamalar</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <h1>Bilim sari bir qadam!</h1>
+ <p>O‘rgan, izlan, testlarni yech va o‘z bilimlaringni mustahkamla.</p>
+ <button onclick="document.getElementById('fanlar').scrollIntoView({behavior:'smooth'})">Boshlash →</button>
+</div>
+
+<main>
+<section id="fanlar">
+<h2>📚 O‘quv fanlari</h2>
+<div class="grid">
+ <div class="card"><h3>🌍 Jahon tarixi</h3><p>Jahon davlatlari, urushlar, hukmdorlar va tarixiy voqealar.</p></div>
+ <div class="card"><h3>🏛️ O‘zbekiston tarixi</h3><p>Ajdodlarimiz, sulolalar va tarixiy shaxslar.</p></div>
+ <div class="card"><h3>➗ Matematika</h3><p>Formulalar, misollar va masalalar.</p></div>
+</div>
+</section>
+
+<section id="test">
+<h2>📝 Tarix testi</h2>
+<div class="card">
+ <p id="question"></p>
+ <div id="answers"></div>
+ <p id="result"></p>
+ <button onclick="nextQuestion()">Keyingi savol →</button>
+</div>
+</section>
+
+<section id="sanalar">
+<h2>📅 Muhim tarixiy sanalar</h2>
+<div class="grid">
+ <div class="card"><h3>476-yil</h3><p>G‘arbiy Rim imperiyasining qulashi.</p></div>
+ <div class="card"><h3>1492-yil</h3><p>Xristofor Kolumbning Amerikaga yetib borishi.</p></div>
+ <div class="card"><h3>1991-yil</h3><p>O‘zbekiston davlat mustaqilligi e’lon qilindi.</p></div>
+</div>
+</section>
+
+<section id="atamalar">
+<h2>📖 Tarixiy atamalar</h2>
+<div class="card">
+ <div class="term"><b>Investitsiya</b> — iqtisodiyotga mablag‘ kiritish.</div>
+ <div class="term"><b>Emigratsiya</b> — o‘z mamlakatidan boshqa davlatga ko‘chib ketish.</div>
+ <div class="term"><b>Immigratsiya</b> — boshqa mamlakatdan kelib joylashish.</div>
+ <div class="term"><b>Modernizatsiya</b> — zamonaviylashtirish.</div>
+ <div class="term"><b>Integratsiya</b> — birlashish va yaxlit tizim hosil qilish.</div>
+ <div class="term"><b>Genotsid</b> — milliy, etnik, irqiy yoki diniy guruhni yo‘q qilishga qaratilgan jinoyat.</div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Ikrom Academy | Bilim sari bir qadam</footer>
+
+<script>
+const questions=[
+ {q:"G‘arbiy Rim imperiyasi qaysi yilda qulagan?",a:["395-yil","476-yil","622-yil","1453-yil"],c:1},
+ {q:"O‘zbekiston mustaqilligi qaysi yilda e’lon qilingan?",a:["1990-yil","1991-yil","1992-yil","1993-yil"],c:1},
+ {q:"Amerikaga 1492-yilda kim yetib borgan?",a:["Vasko da Gama","Magellan","Kolumb","Marko Polo"],c:2},
+ {q:"Qadimgi Misr yozuv materiali nima deb atalgan?",a:["Papirus","Pergament","Qog‘oz","Loy"],c:0}
+];
+let current=0,score=0,answered=false;
+function render(){
+ let q=questions[current];
+ document.getElementById("question").textContent=(current+1)+". "+q.q;
+ document.getElementById("answers").innerHTML="";
+ q.a.forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";
+  b.textContent="ABCD"[i]+") "+a;
+  b.onclick=()=>check(i);
+  document.getElementById("answers").appendChild(b);
+ });
+ document.getElementById("result").textContent="";
+ answered=false;
+}
+function check(i){
+ if(answered)return;
+ answered=true;
+ let q=questions[current];
+ if(i===q.c){
+  score++;
+  document.getElementById("result").textContent="✅ To‘g‘ri! Ball: "+score;
+ }else{
+  document.getElementById("result").textContent="❌ Noto‘g‘ri. To‘g‘ri javob: "+q.a[q.c];
+ }
+}
+function nextQuestion(){
+ current++;
+ if(current>=questions.length){
+  alert("Test tugadi! Natijangiz: "+score+"/"+questions.length);
+  current=0;score=0;
+ }
+ render();
+}
+render();
+</script>
+</body>
+</html>
+
