@@ -93,7 +93,37 @@ footer{text-align:center;padding:25px;background:#123b75;color:white}
 
 </div>
 </section><section id="ingliz" style="display:none;">
-<h2>🇬🇧 Ingliz tili</h2>
+<h2>🇬🇧 Ingliz tili</h2><div class="card">
+<h3>📚 Vocabulary — 20 ta so‘z</h3>
+<p>1. Achieve — Erishmoq</p>
+<p>2. Opportunity — Imkoniyat</p>
+<p>3. Knowledge — Bilim</p>
+<p>4. Improve — Yaxshilamoq</p>
+<p>5. Government — Hukumat</p>
+<p>6. Freedom — Ozodlik</p>
+<p>7. Challenge — Qiyinchilik</p>
+<p>8. Education — Ta’lim</p>
+<p>9. Believe — Ishonmoq</p>
+<p>10. Success — Muvaffaqiyat</p>
+<p>11. Environment — Atrof-muhit</p>
+<p>12. Develop — Rivojlantirmoq</p>
+<p>13. Ancient — Qadimiy</p>
+<p>14. Powerful — Kuchli</p>
+<p>15. Decision — Qaror</p>
+<p>16. Society — Jamiyat</p>
+<p>17. Although — Garchi</p>
+<p>18. Increase — Oshirmoq</p>
+<p>19. Require — Talab qilmoq</p>
+<p>20. Responsible — Mas’uliyatli</p>
+</div>
+
+<div class="card">
+<h3>📝 English Test</h3>
+<p id="engQuestion"></p>
+<div id="engAnswers"></div>
+<p id="engResult"></p>
+<button onclick="nextEnglishQuestion()">Keyingi savol →</button>
+</div>
 
 <div class="grid">
 
@@ -361,7 +391,61 @@ function openSubject(subject) {
 }
 
 
+const englishQuestions = [
+  {q:"What is the meaning of 'Achieve'?", a:["Erishmoq","Yugurmoq","O‘qimoq","Yozmoq"], c:0},
+  {q:"She ___ to school every day.", a:["go","goes","going","gone"], c:1},
+  {q:"What is the opposite of 'Ancient'?", a:["Old","Modern","Historic","Early"], c:1},
+  {q:"I have lived here ___ 2020.", a:["for","at","since","in"], c:2},
+  {q:"What does 'Opportunity' mean?", a:["Muammo","Imkoniyat","Qaror","Jamiyat"], c:1},
+  {q:"They ___ playing football now.", a:["is","am","are","be"], c:2},
+  {q:"Choose the correct sentence.", a:["He don't like tea.","He doesn't like tea.","He not like tea.","He isn't like tea."], c:1},
+  {q:"What is the meaning of 'Environment'?", a:["Atrof-muhit","Hukumat","Ta’lim","Tarix"], c:0},
+  {q:"If I ___ rich, I would travel.", a:["am","was","were","be"], c:2},
+  {q:"The book ___ by millions of people.", a:["reads","is read","reading","read"], c:1}
+];
 
+let englishIndex = 0;
+let englishScore = 0;
+
+function renderEnglish() {
+  const q = englishQuestions[englishIndex];
+  document.getElementById("engQuestion").textContent =
+    (englishIndex + 1) + ". " + q.q;
+
+  document.getElementById("engAnswers").innerHTML = "";
+  document.getElementById("engResult").textContent = "";
+
+  q.a.forEach((answer, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.style.margin = "5px";
+    btn.onclick = () => {
+      if (i === q.c) {
+        englishScore++;
+        document.getElementById("engResult").textContent = "✅ To‘g‘ri!";
+      } else {
+        document.getElementById("engResult").textContent =
+          "❌ Noto‘g‘ri. To‘g‘ri javob: " + q.a[q.c];
+      }
+      document.querySelectorAll("#engAnswers button").forEach(b => b.disabled = true);
+    };
+    document.getElementById("engAnswers").appendChild(btn);
+  });
+}
+
+function nextEnglishQuestion() {
+  if (englishIndex < englishQuestions.length - 1) {
+    englishIndex++;
+    renderEnglish();
+  } else {
+    document.getElementById("engQuestion").textContent =
+      "Test tugadi! Natija: " + englishScore + " / " + englishQuestions.length;
+    document.getElementById("engAnswers").innerHTML = "";
+    document.getElementById("engResult").textContent = "Barakalla!";
+  }
+}
+
+renderEnglish();
 </script>
 <div style="text-align:center; padding:30px;">
   <img src="ikrom.jpg"
