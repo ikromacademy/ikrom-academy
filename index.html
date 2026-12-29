@@ -94,12 +94,32 @@ footer{text-align:center;padding:25px;background:#123b75;color:white}
 </div>
 </section>
 <section id="fanlar">
+
+<section id="fanlar">
 <h2>📚 O‘quv fanlari</h2>
 <div class="grid">
- <div class="card"><h3>🌍 Jahon tarixi</h3><p>Jahon davlatlari, urushlar, hukmdorlar va tarixiy voqealar.</p></div>
- <div class="card"><h3>🏛️ O‘zbekiston tarixi</h3><p>Ajdodlarimiz, sulolalar va tarixiy shaxslar.</p></div>
- <div class="card"><h3>➗ Matematika</h3><p>Formulalar, misollar va masalalar.</p></div>
+
+ <div class="card" onclick="openSubject('jahon')" style="cursor:pointer">
+  <h3>🌍 Jahon tarixi</h3>
+  <p>Jahon davlatlari, urushlar, hukmdorlar va tarixiy voqealar.</p>
+  <button onclick="event.stopPropagation();openSubject('jahon')">Darslarni ochish →</button>
+ </div>
+
+ <div class="card" onclick="openSubject('uzbekiston')" style="cursor:pointer">
+  <h3>🏛️ O‘zbekiston tarixi</h3>
+  <p>Ajdodlarimiz, sulolalar va tarixiy shaxslar.</p>
+  <button onclick="event.stopPropagation();openSubject('uzbekiston')">Darslarni ochish →</button>
+ </div>
+
+ <div class="card" onclick="openSubject('matematika')" style="cursor:pointer">
+  <h3>➗ Matematika</h3>
+  <p>Formulalar, misollar va masalalar.</p>
+  <button onclick="event.stopPropagation();openSubject('matematika')">Darslarni ochish →</button>
+ </div>
+
 </div>
+</section>
+
 </section>
 
 <section id="test">
