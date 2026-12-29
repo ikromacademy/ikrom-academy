@@ -308,9 +308,28 @@ function nextQuestion(){
 
 render();
 function openSubject(subject){
-  document.getElementById("fanlar").style.display="none";
-  document.getElementById("matematika").style.display="none";
-  document.getElementById("test").style.display="none";
+function openSubject(subject){
+  const fanlar = document.getElementById("fanlar");
+  const matematika = document.getElementById("matematika");
+  const test = document.getElementById("test");
+
+  if (!fanlar || !matematika || !test) {
+    alert("Xatolik: kerakli bo‘lim topilmadi!");
+    return;
+  }
+
+  fanlar.style.display = "none";
+  matematika.style.display = "none";
+  test.style.display = "none";
+
+  if (subject === "jahon" || subject === "uzbekiston") {
+    test.style.display = "block";
+  }
+
+  if (subject === "matematika") {
+    matematika.style.display = "block";
+  }
+}
 
   if(subject==="jahon"){
     document.getElementById("test").style.display="block";
