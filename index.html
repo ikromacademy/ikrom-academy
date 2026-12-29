@@ -334,47 +334,33 @@ function nextQuestion(){
  render();
 }
 
-render();
-function openSubject(subject){
-function openSubject(subject){
+render();render();
+
+function openSubject(subject) {
   const fanlar = document.getElementById("fanlar");
   const matematika = document.getElementById("matematika");
   const test = document.getElementById("test");
-
-  if (!fanlar || !matematika || !test) {
-    alert("Xatolik: kerakli bo‘lim topilmadi!");
-    return;
-  }
+  const ingliz = document.getElementById("ingliz");
 
   fanlar.style.display = "none";
   matematika.style.display = "none";
   test.style.display = "none";
+  ingliz.style.display = "none";
 
   if (subject === "jahon" || subject === "uzbekiston") {
     test.style.display = "block";
   }
 
- if (subject === "matematika") {
-  matematika.style.display = "block";
-}
-
-if (subject === "ingliz") {
-  document.getElementById("ingliz").style.display = "block";
-}
-}
-
-  if(subject==="jahon"){
-    document.getElementById("test").style.display="block";
+  if (subject === "matematika") {
+    matematika.style.display = "block";
   }
 
-  if(subject==="uzbekiston"){
-    document.getElementById("test").style.display="block";
-  }
-
-  if(subject==="matematika"){
-    document.getElementById("matematika").style.display="block";
+  if (subject === "ingliz") {
+    ingliz.style.display = "block";
   }
 }
+
+
 
 </script>
 <div style="text-align:center; padding:30px;">
