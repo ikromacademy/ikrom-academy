@@ -307,6 +307,24 @@ function nextQuestion(){
 }
 
 render();
+function openSubject(subject){
+  document.getElementById("fanlar").style.display="none";
+  document.getElementById("matematika").style.display="none";
+  document.getElementById("test").style.display="none";
+
+  if(subject==="jahon"){
+    document.getElementById("test").style.display="block";
+  }
+
+  if(subject==="uzbekiston"){
+    document.getElementById("test").style.display="block";
+  }
+
+  if(subject==="matematika"){
+    document.getElementById("matematika").style.display="block";
+  }
+}
+
 </script>
 <div style="text-align:center; padding:30px;">
   <img src="ikrom.jpg"
