@@ -92,6 +92,30 @@ footer{text-align:center;padding:25px;background:#123b75;color:white}
 </div></section>
 
 </div>
+</section><section id="ingliz" style="display:none;">
+<h2>🇬🇧 Ingliz tili</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>📖 Grammar</h3>
+<p>English grammar lessons.</p>
+<button onclick="alert('Grammar darslari tez orada!')">Darsni ochish</button>
+</div>
+
+<div class="card">
+<h3>🔤 Vocabulary</h3>
+<p>New English words.</p>
+<button onclick="alert('Vocabulary darslari tez orada!')">Darsni ochish</button>
+</div>
+
+<div class="card">
+<h3>📝 English Tests</h3>
+<p>Test your English knowledge.</p>
+<button onclick="alert('English tests tez orada!')">Testni boshlash</button>
+</div>
+
+</div>
 </section>
 <section id="fanlar">
 
@@ -326,9 +350,13 @@ function openSubject(subject){
     test.style.display = "block";
   }
 
-  if (subject === "matematika") {
-    matematika.style.display = "block";
-  }
+ if (subject === "matematika") {
+  matematika.style.display = "block";
+}
+
+if (subject === "ingliz") {
+  document.getElementById("ingliz").style.display = "block";
+}
 }
 
   if(subject==="jahon"){
